@@ -1,5 +1,3 @@
-# Data-modelling-project
-
 # Data Modelling Project: SCD Types + Star vs Snowflake on Databricks
 
 A hands-on, end-to-end data modelling project built on **Databricks (Unity Catalog, Delta Lake, PySpark, SQL)**. It takes raw e-commerce style data through a **medallion architecture** (Source → Bronze → Silver → Gold), shows how **Slowly Changing Dimensions (SCD Type 1 and Type 2)** are handled for customers, and builds the **same sales warehouse twice**, once as a **star schema** and once as a **snowflake schema**, so the two designs can be compared directly.
