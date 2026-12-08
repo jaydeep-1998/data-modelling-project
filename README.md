@@ -139,26 +139,6 @@ Both gold schemas share the same fact table grain, **one row per order line**, b
 
 ---
 
-## Data Date Ranges
-
-- Customer registrations: 2024-01-10 to 2024-03-15
-- Orders: 2024-04-01 to 2024-04-03
-
----
-
-## How to Run
-
-1. Create the catalog and schemas (`source`, `bronze`, `silver`, `gold_star`, `gold_snowflake`) and a volume (`source.demo_volume`) in Unity Catalog.
-2. Upload the sample CSVs to the volume:
-   - `scd1/input_files/` for the SCD1 customer files
-   - `scd2/input_files/` for the SCD2 customer files
-   - `silver_data/` for the business-entity CSVs
-3. Run the notebooks in order, **01 → 07**. Run `02` and `04` with an empty `insert_timestamp` widget for a full load.
-4. To test SCD behaviour, drop a new customer file with changed values into the input folder, re-run `01` (or `03`) to ingest it, then re-run `02` (or `04`) with the previous run's `insert_timestamp` as an incremental load. Compare `silver.scd1` (overwritten) with `silver.scd2` (history preserved).
-5. Run the sample queries in `06` and `07` to compare the two Gold models.
-
----
-
 ## Key Learnings
 
 - When to choose **SCD1 vs SCD2**: overwrite when history doesn't matter, version rows when it does.
